@@ -1,0 +1,68 @@
+
+# ==========================================
+# Unity Generated Folders
+# ==========================================
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+
+# ==========================================
+# IDE / Editor
+# ==========================================
+.vs/
+.vscode/
+.idea/
+.gradle/
+
+# Visual Studio
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svclog
+*.pdb
+*.mdb
+
+# JetBrains Rider
+*.sln.iml
+
+# ==========================================
+# Unity Generated Files
+# ==========================================
+sysinfo.txt
+*.stackdump
+*.csproj.DotSettings
+
+# ==========================================
+# OS Generated Files
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==========================================
+# Build Artifacts
+# ==========================================
+*.apk
+*.aab
+*.app
+*.unitypackage
+
+# ==========================================
+# Crash Reports
+# ==========================================
+crashlytics-build.properties
+
+# ==========================================
+# Miscellaneous
+# ==========================================
+*.tmp
+*.bak
+*.orig
