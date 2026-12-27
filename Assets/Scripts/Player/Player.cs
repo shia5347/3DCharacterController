@@ -73,9 +73,6 @@ public class Player : MonoBehaviour
 
     private int jmp_count = 0;
 
-
-    private Quaternion ogRot;
-
     private bool dashing = false;
 
     [SerializeField]    
@@ -179,6 +176,7 @@ public class Player : MonoBehaviour
         }
     
 
+
         //Handle dodge
         if(Keyboard.current.shiftKey.isPressed)
         {
@@ -197,14 +195,13 @@ public class Player : MonoBehaviour
         } else
         {
 
-            ogRot = transform.localRotation;
             chargingUpSfx.Stop();
             if(animator.GetBool("ChargeUp") == true)
             {
                 dash = true;
                 StopCoroutine(DashBuildup());
                 StartCoroutine(DashDeaccelDelay(0.5f));
-                transform.localRotation = ogRot;
+                //transform.localRotation.x = ogRot;
                 gunShotSfx.Play();
             }
             animator.SetBool("ChargeUp", false);
@@ -278,8 +275,10 @@ public class Player : MonoBehaviour
 
     private void Jitter()
     {
+
         float rot_z = Mathf.Sin(Time.time * 50) * 5f;
-        transform.localRotation = ogRot * Quaternion.Euler(0, 0, rot_z);
+        transform.localRotation = Quaternion.Euler(transform.rotation.x, transform.rotation.y, rot_z);
+
     }
 
     void JetFlap()

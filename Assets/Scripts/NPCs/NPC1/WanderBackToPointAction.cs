@@ -41,8 +41,6 @@ public partial class WanderBackToPointAction : Action
 
     protected override Status OnUpdate()
     {
-
-	Debug.Log("WANDER BACK");
         return Status.Success;
     }
 
