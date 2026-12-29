@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Unity.Cinemachine;
+using UnityEngine.SceneManagement;
 public class Player : MonoBehaviour
 {
 
@@ -26,6 +27,8 @@ public class Player : MonoBehaviour
     private float jmpGravity = 6.3f;
     [SerializeField]
     private float normalGravity = 0.3f;
+    [SerializeField]
+    private float fallingOffMapTreshold = -5.0f;
 
     [SerializeField]
     private float mass = 2.0f;
@@ -44,6 +47,10 @@ public class Player : MonoBehaviour
     private AudioSource chargingUpSfx;
     [SerializeField]
     private AudioSource gunShotSfx;
+
+    [SerializeField]
+    private GameObject[] respawnPoints;
+    private int currRespawnIndex = 0;
 
     private Animator animator;
 
@@ -85,6 +92,13 @@ public class Player : MonoBehaviour
         characterController = GetComponent<CharacterController>();
         animator = GetComponent<Animator>();
 
+        if(PlayerPrefs.GetInt("Respawn") > 0)
+        {
+            animator.SetTrigger("Respawn");
+        }
+
+        transform.position = respawnPoints[currRespawnIndex].transform.position;
+
     }
 
     // Update is called once per frame
@@ -105,6 +119,7 @@ public class Player : MonoBehaviour
 
         float rotation = 0.0f;
 
+        Debug.Log(transform.rotation);
 
         if (Keyboard.current.dKey.isPressed)
         {
@@ -122,6 +137,12 @@ public class Player : MonoBehaviour
         		vertVelocity -= mass * normalGravity * Time.deltaTime;
 		}
 	}	
+
+
+        if(transform.position.y < fallingOffMapTreshold)
+        {
+            Die();
+        }
 
 
         if(characterController.isGrounded)
@@ -277,7 +298,11 @@ public class Player : MonoBehaviour
     {
 
         float rot_z = Mathf.Sin(Time.time * 50) * 5f;
-        transform.localRotation = Quaternion.Euler(transform.rotation.x, transform.rotation.y, rot_z);
+
+        Vector3 currentRotation = transform.localEulerAngles;
+
+        transform.localRotation = Quaternion.Euler(currentRotation.x, currentRotation.y, currentRotation
+            .z + rot_z);
 
     }
 
@@ -307,9 +332,12 @@ public class Player : MonoBehaviour
     }
 
     public void Die() {
-	//4. Player spawns again with blinking animation at checkpoint with sound
-	Debug.Log("Player DIE");
+        //4. Player spawns again with blinking animation at checkpoint with sound
+        //animator.SetTrigger("Respawn");
+        PlayerPrefs.SetInt("Respawn", 1);
+        SceneManager.LoadScene("Game");
     }
+
 
 
 }
